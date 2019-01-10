@@ -3,4 +3,6 @@
 * **GENERAL**
 * [**Version History**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/version-history)
 * **ADAPTERS**
-    * [**Json**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Json-Configuration-Adapter)
+    * [**Json**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Json-Adapter)
+    * [**EnvironmentVariables**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/EnvironmentVariables-Adapter)
+    * [**KeyPerFile**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/KeyPerFile-Adapter)
