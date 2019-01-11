@@ -14,6 +14,6 @@ The adapter can be referenced using the following values:
 
 The underlying configuration source accepts the following arguments:
 
-| NAME| TYPE | CONSTRAINTS |
-|:---|:---|:---:|
-| PREFIX| string | - |
+| NAME| TYPE | CONSTRAINTS | OPTIONAL |
+|:---|:---|:---:|:---:|
+| PREFIX| string | - | true |
