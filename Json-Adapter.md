@@ -4,7 +4,7 @@ The adapter wraps the `Microsoft.Extensions.Configuration.Json` configuration so
 
 The adapter can be referenced using the following values:
 
-| ADAPTER VARIABLE | Value |
+| NAME| VALUE |
 |:---|:---|
 | NAME | Json |
 | TYPE_NAME | CoherentSolutions.Extensions.Configuration.AnyWhere.Json.AnyWhereJsonConfigurationSourceAdapter |
@@ -14,7 +14,7 @@ The adapter can be referenced using the following values:
 
 The underlying configuration source accepts the following arguments:
 
-| ARGUMENT | TYPE | CONSTRAINTS |
+| NAME| TYPE | CONSTRAINTS |
 |:---|:---|:---:|
 | PATH | string | - |
 | OPTIONAL | bool | true, false |
