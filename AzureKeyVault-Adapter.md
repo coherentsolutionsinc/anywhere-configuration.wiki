@@ -27,25 +27,52 @@ The **VAULT** argument is expected to be set to Azure Key Vault DNS name. Howeve
 
 ### SECRETS
 
-The **SECRETS** argument is represented in form of "secrets string". "Secrets string" has the following format:
+The **SECRETS** argument is represented in form of "_secret**s** string_". "_secret**s** string_" consists from one or more semicolon (`;`) separated "_secret string_":
 
 ```
-<secret-name>:<?secret-version>
+<secret-string>;<secret-string>;<secret-string>
 ```
 
-where `<secret-name>` - is the name of secret to read;
-      `<secret-version>` - is an **optional** version of secret to read;
+The "_secret string_" has the following format:
 
 ```
+<secret-name>/<?secret-alias>:<?secret-version>
+```
+
+where 
+
+* `<secret-name>` - defines the name of secret to read.
+* `<secret-alias>` (**optional**) - defines the configuration key to store secret's value.
+* `<secret-version>` (**optional**) - defines the version of secret to read.
+
+```
+// Example (read 'version-one' of 'secret-one' and expose it as 'ConnectionString')
+SECRETS=secret-one/ConnectionString:version-one
+
 // Example (read 'version-one' of 'secret-one')
 SECRETS=secret-one:version-one
+
+// Example (read latest version of 'secret-one' and expose it as 'ConnectionString')
+SECRETS=secret-one/ConnectionString
 
 // Example (read latest version of 'secret-one')
 SECRETS=secret-one
 ```
 
-"Secrets string" can include multiple "secrets" separated from each other by semicolon character (`;`)
+"_secret string_" is parsed from **right-to-left** i.e. at first we identify `<secret-version>`, then `<secret-alias>` and then `<secret-name>`.
 
 ```
-SECRETS=secret-one;secret-two;secret-three
+// Example (reads 'secret/version' of 'secret-one'
+SECRETS=secret-one:secret/version
+
+// Example (reads 'secret-version' of 'secret-one' and expose it as 'secret:alias'
+SECRETS=secret-one/secret:alias:secret-version
+
+// Example (reads 'secret-version' of 'secret/one' and expose it as 'secret:alias'
+SECRETS=secret/one/secret:alias:secret-version
 ```
+
+All leading and trailing white-space characters from each of the segments (`<secret-name>`, `<secret-alias>` and `<secret-version>`) **are trimmed** from the result value.
+
+> **WARNING**
+> Please note: "secret string" format **doesn't** support character escapement. The `;`, `:` and `/` control characters in secret names, versions or aliases should be avoided or used with prior knowledge of **right-to-left** parsing mechanisms.
