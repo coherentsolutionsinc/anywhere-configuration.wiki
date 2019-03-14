@@ -59,20 +59,40 @@ SECRETS=secret-one/ConnectionString
 SECRETS=secret-one
 ```
 
-"_secret string_" is parsed from **right-to-left** i.e. at first we identify `<secret-version>`, then `<secret-alias>` and then `<secret-name>`.
+"_secret string_" parser uses so-called control characters (`:`, `/`) to separate segments. The parsing is done from **right** to **left** i.e. the first segment identified is `<secret-version>`, then `<secret-alias>` and the `<secret-name>`.
 
 ```
-// Example (reads 'secret/version' of 'secret-one'
+// Example (reads 'secret/version' of 'secret-one')
 SECRETS=secret-one:secret/version
 
-// Example (reads 'secret-version' of 'secret-one' and expose it as 'secret:alias'
+// Example (reads 'secret-version' of 'secret-one' and expose it as 'secret:alias')
 SECRETS=secret-one/secret:alias:secret-version
 
-// Example (reads 'secret-version' of 'secret/one' and expose it as 'secret:alias'
+// Example (reads 'secret-version' of 'secret/one' and expose it as 'secret:alias')
 SECRETS=secret/one/secret:alias:secret-version
 ```
 
-All leading and trailing white-space characters from each of the segments (`<secret-name>`, `<secret-alias>` and `<secret-version>`) **are trimmed** from the result value.
+In cases when segment should have control character is can be escaped using `` ` `` (backtick). There are three [escape sequences](https://en.wikipedia.org/wiki/Escape_sequence):
 
-> **WARNING**
-> Please note: "secret string" format **doesn't** support character escapement. The `;`, `:` and `/` control characters in secret names, versions or aliases should be avoided or used with prior knowledge of **right-to-left** parsing mechanisms.
+* The `` `/ `` (backtick - splash) results in `/` (slash)
+* The `` `: `` (backtick - colon) results in `:` (colon)
+* The ``` `` ``` (double backtick) results in `` ` `` (backtick)
+
+```
+// Example (reads 'secret-name:secret-name')
+SECRETS=secret-name`:secret-name
+
+// Example (reads 'secret-name/secret-name')
+SECRETS=secret-name`/secret-name
+
+// Example (reads 'secret-name`secret-name')
+SECRETS=secret-name``secret-name
+
+// Example (reads 'secret-name`secret-name')
+SECRETS=secret-name`secret-name
+
+// Example (reads 'secret-name`/secret-name')
+SECRETS=secret-name```/secret-name
+```
+
+All leading and trailing whitespace characters **are trimmed** from the result value.
