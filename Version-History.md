@@ -6,8 +6,6 @@
 
   _Please see [LICENSE.md](https://github.com/coherentsolutionsinc/anywhere-configuration/blob/master/LICENSE.md) for more details._
 
-* All NuGet packages are updated with new icon!
-
 ### New
 
 * New **AzureKeyVault** adapter. It introduces support for accessing Azure Key Vault secrets using Managed Identity.
