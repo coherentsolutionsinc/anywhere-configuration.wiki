@@ -4,7 +4,7 @@ Here you can find technical information, tutorials and sample applications.
 
 ## About
 
-**CoherentSolutions.Extensions.Configuration.AnyWhere** is the extension to Microsoft.Extensions.Configuration that allows application to setup it's configuration sources using environment variables.
+**CoherentSolutions.Extensions.Configuration.AnyWhere** is the extension to `Microsoft.Extensions.Configuration` that allows application to setup it's configuration sources using environment variables.
 
 ## Getting Started
 
