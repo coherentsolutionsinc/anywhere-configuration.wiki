@@ -1,14 +1,24 @@
 ## Version 1.0.3 (Upcoming)
 
+### Includes
+* CoherentSolutions.Extensions.Configuration.AnyWhere (1.0.3)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.Abstractions (1.0.2)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.AdapterList (1.1.1)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.AzureKeyVault (2.1.1)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.EnvironmentVariables (2.1.1)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.Json (2.1.1)
+* CoherentSolutions.Extensions.Configuration.AnyWhere.KeyPerFile (2.1.1)
+
 ### Announcement
 
+* All NuGet packages have new icon!
 * The repository and all NuGet packages are switched from MS-PL license to MIT license.
 
   _Please see [LICENSE.md](https://github.com/coherentsolutionsinc/anywhere-configuration/blob/master/LICENSE.md) for more details._
 
 ### New
 
-* New **AzureKeyVault** adapter. It introduces support for accessing Azure Key Vault secrets using Managed Identity.
+* **AzureKeyVault** adapter. It introduces support for accessing Azure Key Vault secrets using Managed Identity.
   
   _Please see the [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter) for more details._
 
