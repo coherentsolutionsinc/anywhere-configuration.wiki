@@ -12,4 +12,4 @@ The best place to get started is [README.md](https://github.com/coherentsolution
 
 ## Samples
 
-* [Defining Configuration Sources](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources) - This sample demonstrates a minimal console application that consumes configuration from .json configuration file or from directory using key-per-file approach.
+* [Defining Configuration Sources](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources) - This sample demonstrates a minimal console application that consumes configuration from .json configuration file, from directory using key-per-file approach or from environment variables.
