@@ -44,13 +44,13 @@ where
 * `<secret-version>` (**optional**) - defines the version of secret to read.
 
 ```
-// Example (read 'version-one' of 'secret-one' and expose it as 'ConnectionString')
+// Example (read 'version-one' of 'secret-one' and alias it as 'ConnectionString')
 SECRETS=secret-one/ConnectionString:version-one
 
 // Example (read 'version-one' of 'secret-one')
 SECRETS=secret-one:version-one
 
-// Example (read latest version of 'secret-one' and expose it as 'ConnectionString')
+// Example (read latest version of 'secret-one' and alias it as 'ConnectionString')
 SECRETS=secret-one/ConnectionString
 
 // Example (read latest version of 'secret-one')
@@ -63,10 +63,10 @@ SECRETS=secret-one
 // Example (reads 'secret/version' of 'secret-one')
 SECRETS=secret-one:secret/version
 
-// Example (reads 'secret-version' of 'secret-one' and expose it as 'secret:alias')
+// Example (reads 'secret-version' of 'secret-one' and alias it as 'secret:alias')
 SECRETS=secret-one/secret:alias:secret-version
 
-// Example (reads 'secret-version' of 'secret/one' and expose it as 'secret:alias')
+// Example (reads 'secret-version' of 'secret/one' and alias it as 'secret:alias')
 SECRETS=secret/one/secret:alias:secret-version
 ```
 
