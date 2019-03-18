@@ -70,7 +70,7 @@ SECRETS=secret-one/secret:alias:secret-version
 SECRETS=secret/one/secret:alias:secret-version
 ```
 
-In cases when segment should have control character is can be escaped using `` ` `` (backtick). There are three [escape sequences](https://en.wikipedia.org/wiki/Escape_sequence):
+In cases when segment should have control character it can be escaped using `` ` `` (backtick). There are three [escape sequences](https://en.wikipedia.org/wiki/Escape_sequence):
 
 * The `` `/ `` (backtick - splash) results in `/` (slash)
 * The `` `: `` (backtick - colon) results in `:` (colon)
