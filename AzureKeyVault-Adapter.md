@@ -57,7 +57,7 @@ SECRETS=secret-one/ConnectionString
 SECRETS=secret-one
 ```
 
-"_secret string_" parser uses so-called control characters (`:`, `/`) to separate segments. The parsing is done from **right** to **left** i.e. the first segment identified is `<secret-version>`, then `<secret-alias>` and the `<secret-name>`.
+"_secret string_" parser uses so-called control characters (`:`, `/`) to separate segments. The parsing is done from **right** to **left** i.e. the first segment identified is `<secret-version>`, then `<secret-alias>` and then `<secret-name>`.
 
 ```
 // Example (reads 'secret/version' of 'secret-one')
