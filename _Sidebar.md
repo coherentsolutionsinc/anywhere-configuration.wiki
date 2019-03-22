@@ -8,3 +8,5 @@
     * [**EnvironmentVariables**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/EnvironmentVariables-Adapter)
     * [**KeyPerFile**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/KeyPerFile-Adapter)
     * [**AzureKeyVault**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter)
+* **SAMPLES**
+    * [**Defining Configuration Sources**](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources)
