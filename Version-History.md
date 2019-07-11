@@ -1,3 +1,14 @@
+## Version (Upcoming)
+
+### Includes
+* CoherentSolutions.Extensions.Configuration.AnyWhere.AzureKeyVault (2.2)
+
+### New
+
+* Introduced support for `ClientId` + `ClientSecret` authorization flow in **AzureKeyVault** adapter.
+
+  _Please see updated [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter) for more details._
+
 ## Version 1.0.3
 
 ### Includes
