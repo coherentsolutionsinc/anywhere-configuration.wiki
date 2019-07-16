@@ -9,6 +9,12 @@
 
   _Please see updated [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter) for more details._
 
+### Fixed
+
+* Now all implementations of `IAnyWhereConfigurationEnvironment` return correct keys when calling `GetValues()` method.
+
+  _Previously if environment was prefixed - then prefixed keys were returned. This isn't correct because prefixed key cannot be used to obtain value using `GetValue()` method_.
+
 ## Version 1.0.3
 
 ### Includes
