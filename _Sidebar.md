@@ -2,10 +2,10 @@
 
 **GENERAL**
 * [**Home**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki)
-* [**Version History**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/version-history)
+* [**Version History**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Version-History)
 
 **GETTING STARTED**
-* [**Configuring Adapters**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/configuring-adapters)
+* [**Configuring Adapters**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Configuring-Adapters)
 
 **ADAPTERS**
 * [**Json**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Json-Adapter)
