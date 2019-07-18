@@ -10,6 +10,15 @@ Here you can find technical information, tutorials and sample applications.
 
 The best place to get started is [README.md](https://github.com/coherentsolutionsinc/anywhere-configuration/blob/master/README.md).
 
+## Adapters
+
+The following pages contains information (purpose, integration and configuration) about each of the builtin _configuration adapters_:
+
+* [Json](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Json-Adapter)
+* [EnvironmentVariables](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/EnvironmentVariables-Adapter)
+* [KeyPerFile](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/KeyPerFile-Adapter)
+* [AzureKeyVault](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter)
+
 ## Samples
 
 * [Defining Configuration Sources](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources) - This sample demonstrates a minimal console application that consumes configuration from .json configuration file, from directory using key-per-file approach or from environment variables.
