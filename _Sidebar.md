@@ -5,7 +5,7 @@
 * [**Version History**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Version-History)
 
 **GETTING STARTED**
-* [**Configuring Adapters**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Configuring-Adapters)
+* [**Passing Arguments to Configuration Source**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Passing-Arguments-to-Configuration-Source)
 
 **ADAPTERS**
 * [**Json**](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Json-Adapter)
