@@ -1,4 +1,4 @@
-The adapter introduces support for accessing Azure Key Vault secrets (_keys and certificates aren't supported currently_) using [Managed Identity](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview).
+The adapter introduces support for accessing Azure Key Vault secrets (_keys and certificates aren't supported currently_) using [Managed Identity](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) or using `ClientId` and `ClientSecret` (_upcoming release_).
 
 ## Integration
 
@@ -18,6 +18,8 @@ The adapter accepts the following arguments:
 |:---|:---|:---:|:---:|
 | VAULT | string | - | false |
 | SECRETS | string | - | false |
+| CLIENT_ID | string | - | true |
+| CLIENT_SECRET | string | - | true |
 
 ### VAULT
 
@@ -94,3 +96,7 @@ SECRETS=secret-name```/secret-name
 ```
 
 All leading and trailing whitespace characters **are trimmed** from the result value.
+
+### CLIENT_ID and CLIENT_SECRET
+
+The **CLIENT_ID** and **CLIENT_SECRET** arguments are expected to be set in pair and to be used to obtain an access token for Azure Key Vault (in case one of the arguments is missed then adapter would automatically switch to use of Management Identity). 
