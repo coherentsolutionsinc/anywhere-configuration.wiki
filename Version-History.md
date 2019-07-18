@@ -1,19 +1,46 @@
 ## Version (Upcoming)
 
 ### Includes
+* CoherentSolutions.Extensions.Configuration.AnyWhere (1.1)
 * CoherentSolutions.Extensions.Configuration.AnyWhere.AzureKeyVault (2.2)
 
-### New
+### Configuration Engine
+
+#### New
+
+* When loading adapters configuration engine also checks for existence of <assembly>.anywhere configuration file. If exists then values from this file are loaded as part of adapters environment (passed to adapter in form of `IAnyWhereConfigurationEnvironmentReader`).
+
+    _Please see more [documentation]() for more details_
+
+#### Fixed
+
+* Now configuration engine throw an exception when there are adapter related files in multiple directories specified in `PROBING_PATH`.
+
+  _Example:_
+  ```
+  /bin
+    - assembly.dll
+  /bin2
+    - assembly.dll
+  ```
+ 
+  _Previously configuration engine was loading first match without visiting other directories. So there was no guarantee which assembly would be loaded: `/bin/assembly.dll` or `/bin2/assembly.dll`. Now configuration engine throws an exception when such situation is detected._
+
+* Now all adapter's assembly dependencies are loaded from the same directory as adapter's assembly.
+
+  _Previously adapter's assembly dependencies were loaded from any directory specified in `PROBING_PATH` including `Directory.CurrentDirectory`_
+* Now all implementations of `IAnyWhereConfigurationEnvironment` return correct keys when calling `GetValues()` method.
+
+  _Previously if environment had prefix or postfix all keys were returned with prefix / postfix. This lead to an issue when returned key was used in `GetValue` method which expects a key without prefix / postfix_.
+
+### AzureKeyVault Adapter
+
+#### New
 
 * Introduced support for `ClientId` + `ClientSecret` authorization flow in **AzureKeyVault** adapter.
 
   _Please see updated [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter) for more details._
 
-### Fixed
-
-* Now all implementations of `IAnyWhereConfigurationEnvironment` return correct keys when calling `GetValues()` method.
-
-  _Previously if environment was prefixed - then prefixed keys were returned. This isn't correct because prefixed key cannot be used to obtain value using `GetValue()` method_.
 
 ## Version 1.0.3
 
