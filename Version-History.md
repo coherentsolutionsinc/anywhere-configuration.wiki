@@ -35,6 +35,10 @@
 
 ### AzureKeyVault Adapter
 
+#### Announcement
+
+* Removed dependency on [Polly](https://github.com/App-vNext/Polly).
+
 #### New
 
 * Introduced support for `ClientId` + `ClientSecret` authorization flow in **AzureKeyVault** adapter.
