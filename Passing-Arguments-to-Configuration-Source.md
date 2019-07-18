@@ -52,12 +52,12 @@ configurationBuilder.Add(new MySource(/* ??? */));
 
 In the example above the `argument` can be passed using `ANYWHERE_ADAPTER_0_ARGUMENT=<argument value>` environment variable. 
 
-This value is then consumed inside `MySourceAdapter` using provided instance of `IAnyWhereConfigurationEnvironmentReader`:
+Then variable value is consumed inside `MySourceAdapter` by using provided instance of `IAnyWhereConfigurationEnvironmentReader`:
 
 ``` csharp
 var argument = environmentReader.GetValue("ARGUMENT", optional: false);
 // ...
-configurationBuilder.Add(new MySource(argument ));
+configurationBuilder.Add(new MySource(argument));
 ```
 
 > **NOTE**
@@ -70,8 +70,20 @@ configurationBuilder.Add(new MySource(argument ));
 
 Content of _configuration file_ is a `Environment.NewLine` separated list `Key=Value` pairs where each pair represents a variable with it's value.
 
+In the example above `MySourceAdapterAssembly.anywhere` would have the following content: 
 
+```
+ARGUMENT=<argument value>
+```
 
+> **NOTE**
+>
+> Variables specified in _configuration file_ doesn't have **ANYWHERE_ADAPTER** prefix and **INDEX**.
 
+Then variable value is consumed inside `MySourceAdapter` by using provided instance of `IAnyWhereConfigurationEnvironmentReader`:
 
-
+``` csharp
+var argument = environmentReader.GetValue("ARGUMENT", optional: false);
+// ...
+configurationBuilder.Add(new MySource(argument));
+```
