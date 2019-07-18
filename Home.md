@@ -10,6 +10,10 @@ Here you can find technical information, tutorials and sample applications.
 
 The best place to get started is [README.md](https://github.com/coherentsolutionsinc/anywhere-configuration/blob/master/README.md).
 
+For more details consider visiting:
+
+* [Passing arguments to configuration adapter](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Passing-Arguments-to-Configuration-Source) - this document describes how you can pass and consume arguments required by `IConfigurationSource` to _configuration adapter_.
+
 ## Adapters
 
 The following pages contains information (purpose, integration and configuration) about each of the builtin _configuration adapters_:
