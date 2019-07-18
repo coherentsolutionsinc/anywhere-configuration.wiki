@@ -10,7 +10,7 @@
 
 * When loading adapters configuration engine also checks for existence of <assembly>.anywhere configuration file. If exists then values from this file are loaded as part of adapters environment (passed to adapter in form of `IAnyWhereConfigurationEnvironmentReader`).
 
-    _Please see more [documentation]() for more details_
+    _Please see more [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Passing-Arguments-to-Configuration-Source) for more details_
 
 #### Fixed
 
