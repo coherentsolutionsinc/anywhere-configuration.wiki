@@ -25,4 +25,6 @@ The following pages contains information (purpose, integration and configuration
 
 ## Samples
 
-* [Defining Configuration Sources](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources) - This sample demonstrates a minimal console application that consumes configuration from .json configuration file, from directory using key-per-file approach or from environment variables.
+* [Defining Configuration Sources](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources) - this sample demonstrates basics of AnyWhereConfiguration usage.
+
+* [External Configuration](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/external-configuration) - this sample demonstrates usage of external `.anywhere` configuration file for configuring environment variables configuration source.
