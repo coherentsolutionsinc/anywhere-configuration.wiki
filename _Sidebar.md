@@ -15,3 +15,4 @@
 
 **SAMPLES**
 * [**Defining Configuration Sources**](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/different-config-sources)
+* [**External Configuration**](https://github.com/coherentsolutionsinc/anywhere-configuration/tree/master/samples/external-configuration)
