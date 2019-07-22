@@ -1,4 +1,4 @@
-## Version (Upcoming)
+## Version 1.1.0
 
 ### Includes
 * CoherentSolutions.Extensions.Configuration.AnyWhere (1.1)
