@@ -99,4 +99,4 @@ All leading and trailing whitespace characters **are trimmed** from the result v
 
 ### CLIENT_ID and CLIENT_SECRET
 
-The **CLIENT_ID** and **CLIENT_SECRET** arguments are expected to be set in pair and to be used to obtain an access token for Azure Key Vault (in case one of the arguments is missed then adapter would automatically switch to use of Management Identity). 
+The **CLIENT_ID** and **CLIENT_SECRET** arguments are expected to be set in pair and to be used to obtain an access token for Azure Key Vault (in case when both or one of the arguments is missed then adapter would automatically switch to Management Identity flow). 
