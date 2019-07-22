@@ -8,13 +8,13 @@
 
 #### New
 
-* Now when loading _configuration adapters_, _configuration engine_ checks for existence of **\<assembly\>.anywhere** configuration file. If exists then variables from this _configuration file_ are loaded as part of _configuration adapter_ environment (passed to adapter in form of `IAnyWhereConfigurationEnvironmentReader`).
+* When loading _configuration adapters_, _configuration engine_ checks for existence of **\<assembly\>.anywhere** configuration file. If exists then variables from this _configuration file_ are loaded as part of _configuration adapter_ environment (passed to adapter in form of `IAnyWhereConfigurationEnvironmentReader`).
 
-    _Please see more [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Passing-Arguments-to-Configuration-Source) for more details_.
+  _Please see more [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/Passing-Arguments-to-Configuration-Source) for more details_.
 
-#### Fixed
+#### Enhancements
 
-* Now configuration engine throw an exception when there are adapter related files in multiple directories specified in `PROBING_PATH`.
+* _Configuration Engine_ throws an exception when _configuration adapter_ files are found in multiple directories specified in `PROBING_PATH`.
 
   _Example:_
   ```
@@ -24,14 +24,15 @@
     - assembly.dll
   ```
  
-  _Previously configuration engine was loading first match without visiting other directories. So there was no guarantee which assembly would be loaded: `/bin/assembly.dll` or `/bin2/assembly.dll`. Now configuration engine throws an exception when such situation is detected._
+  _Previously configuration engine was loading first matching assembly without visiting other directories._
 
-* Now all adapter's assembly dependencies are loaded from the same directory as adapter's assembly.
+* _Configuration Adapter_ assembly and its dependencies are now loaded from the same directory.
 
-  _Previously adapter's assembly dependencies were loaded from any directory specified in `PROBING_PATH` including `Directory.CurrentDirectory`_
-* Now all implementations of `IAnyWhereConfigurationEnvironment` return correct keys when calling `GetValues()` method.
+  _Previously configuration adapter dependencies could be loaded from any directory specified in `PROBING_PATH`_
 
-  _Previously if environment had prefix or postfix all keys were returned with prefix / postfix. This lead to an issue when returned key was used in `GetValue` method which expects a key without prefix / postfix_.
+* All implementations of `IAnyWhereConfigurationEnvironment` now return correct keys when calling `GetValues()` method.
+
+  _Previously if environment had prefix or postfix all return keys were with prefix / postfix. This lead to an issue when returned key was used in `GetValue` method which expects a key without prefix / postfix_.
 
 ### AzureKeyVault Adapter
 
@@ -41,9 +42,21 @@
 
 #### New
 
-* Introduced support for `ClientId` + `ClientSecret` authorization flow in **AzureKeyVault** adapter.
+* Support for `ClientId` + `ClientSecret` authorization flow.
 
   _Please see updated [documentation](https://github.com/coherentsolutionsinc/anywhere-configuration/wiki/AzureKeyVault-Adapter) for more details._
+
+#### Enhancements
+
+* All requested secrets are now loaded from Azure Key Vault in `IConfigurationProvider.Load` method.
+
+  _Previously all requested secrets were loaded during configuration adapter initialization on application startup._
+
+#### Fixed
+
+* Secrets string with ending semicolons are parsed incorrectly.
+
+  _Previously secrets string 'value;' was parsed into two element sequence: [0] value and [1] value. Now this secrets string is correctly parsed into single element sequence: [0] value._
 
 
 ## Version 1.0.3
